@@ -1,0 +1,1 @@
+export { defaultDocument } from './documentStore';

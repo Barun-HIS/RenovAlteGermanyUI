@@ -1,0 +1,1 @@
+export { ListingTemplate } from './ListingTemplate';

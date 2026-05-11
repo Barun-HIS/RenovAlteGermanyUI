@@ -1,4 +1,5 @@
 :root {
+  /* ── Document card colours (light default) ──────────────── */
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -14,6 +15,17 @@
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+
+  /* ── UI chrome colours — light dark (default) ───────────── */
+  --page-bg: #1c2128;
+  --ui-surface: #22272e;
+  --ui-border: rgba(205, 217, 229, 0.15);
+  --ui-text-1: rgba(230, 237, 243, 0.92);
+  --ui-text-2: rgba(230, 237, 243, 0.52);
+  --ui-text-3: rgba(230, 237, 243, 0.30);
+  --ui-hover: rgba(205, 217, 229, 0.07);
+  --ui-input-bg: rgba(205, 217, 229, 0.06);
+  --ui-input-border: rgba(205, 217, 229, 0.15);
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -51,11 +63,8 @@
 }
 
 #root {
-  width: 1126px;
+  width: 100%;
   max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -108,4 +117,103 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+/* ── Light theme override ──────────────────────────────────────── */
+[data-theme="light"] {
+  --page-bg: #f6f8fa;
+  --ui-surface: #ffffff;
+  --ui-border: rgba(31, 35, 40, 0.12);
+  --ui-text-1: rgba(31, 35, 40, 0.90);
+  --ui-text-2: rgba(31, 35, 40, 0.55);
+  --ui-text-3: rgba(31, 35, 40, 0.32);
+  --ui-hover: rgba(31, 35, 40, 0.05);
+  --ui-input-bg: rgba(31, 35, 40, 0.04);
+  --ui-input-border: rgba(31, 35, 40, 0.12);
+}
+
+/* ─── PRINT MEDIA ──────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 15mm 25mm 15mm;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  #root {
+    width: 100%;
+    border: none;
+    min-height: unset;
+    text-align: left;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* Sticky header reverts to normal flow on print */
+  .doc-header {
+    position: static !important;
+  }
+
+  /* CSS counter-based page numbering — filled by ::after pseudo-element */
+  .doc-page-counter::after {
+    content: 'Page ' counter(page) ' of ' counter(pages);
+  }
+
+  /* ORPHAN CONTROL LAYER 3: section group is unbreakable */
+  .section-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ORPHAN CONTROL LAYER 2: heading cannot be orphaned at page bottom */
+  h2.doc-section-title,
+  h3.doc-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Prevent break between heading and its first sibling */
+  h2 + *,
+  h3 + * {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Remove sidebar-induced left margin when printing */
+  .dashboard-main {
+    margin-left: 0 !important;
+  }
+
+  /* Reset dark outer background for printing */
+  .doc-outer-bg {
+    background: white !important;
+  }
+
+  .doc-card {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Preserve hero gradient colours in print */
+  .doc-hero {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
